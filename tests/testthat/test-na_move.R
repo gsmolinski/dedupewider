@@ -88,3 +88,8 @@ test_that("moving NA to bottom works if some column is of type list", {
   df_moved <- na_move(df_list, direction = "bottom")
   expect_equal(sum(is.na(as.logical(unlist(df_moved[4, ])))), 4)
 })
+
+test_that("dcast_data and reverse_direction do not have unused direction parameter", {
+  expect_false("direction" %in% names(formals(dedupewider:::dcast_data)))
+  expect_false("direction" %in% names(formals(dedupewider:::reverse_direction)))
+})

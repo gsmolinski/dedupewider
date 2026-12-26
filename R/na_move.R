@@ -48,12 +48,12 @@ na_move <- function(data, cols = names(data), direction = "right") {
     }
 
     data <- melt_data(data)
-    data <- dcast_data(data, direction)
+    data <- dcast_data(data)
 
     add_missing_cols(data, cols) # modify data in place, so no assignment
 
     if (direction == "left") {
-      reverse_direction(data, cols, direction) # modify data in place, so no assignment
+      reverse_direction(data, cols) # modify data in place, so no assignment
     }
 
     if (exists("data_rest")) {
@@ -106,7 +106,7 @@ melt_data <- function(data) {
   data
 }
 
-dcast_data <- function(data, direction) {
+dcast_data <- function(data) {
   ....idx <- NULL
   # easier to work with just "....idx" column name
   setnames(data, 1L, "....idx")
@@ -127,7 +127,7 @@ add_missing_cols <- function(data, cols) {
   }
 }
 
-reverse_direction <- function(data, cols, direction) {
+reverse_direction <- function(data, cols) {
     setcolorder(data, rev(cols))
     setnames(data, names(data), cols)
 }
